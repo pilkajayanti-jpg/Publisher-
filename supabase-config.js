@@ -1,8 +1,7 @@
 // NOUS1 Publisher — public browser configuration
-// Isi hanya setelah membuat proyek Supabase.
-// Publishable/anon key memang dirancang untuk browser; keamanan wajib ditegakkan lewat RLS.
-// JANGAN PERNAH memasukkan secret key atau service_role key ke file ini.
+// Publishable key is intended for browser use; enforce access with Supabase RLS.
+// NEVER put a secret/service_role key in this file.
 window.NOUS1_SUPABASE_CONFIG = Object.freeze({
-  url: "",
-  publishableKey: ""
+  url: "https://gxvgiwqhwiwokkklslfj.supabase.co",
+  publishableKey: "sb_publishable_Q7l8odiVMrbWN4L45xzC1A_CXIAIKhj"
 });
