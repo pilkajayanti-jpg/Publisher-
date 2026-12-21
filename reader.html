@@ -17,7 +17,7 @@ function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){retur
 function dateText(){return new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}
 try{
 var data=JSON.parse(localStorage.getItem(KEY)||'{}'),items=Array.isArray(data.news)?data.news.filter(function(x){return x.status==='Terbit'}):[];
-items.sort(function(a,b){return (b.publishedAt||'').localeCompare(a.publishedAt||'')});
+items.sort(function(a,b){return (b.publishedAt||'').localeCompare(a.publishedAt||'')});items.forEach(function(x,i){if(!x.id)x.id='legacy-'+i});
 if(!items.length){root.className='empty';root.innerHTML='<h2>Belum ada berita yang ditampilkan</h2><p>Berita dengan status “Terbit” akan muncul di halaman ini setelah disimpan dari ruang redaksi pada browser yang sama.</p><p><b>Catatan:</b> Ini adalah pratinjau lokal. Agar berita dapat dibaca publik dari perangkat lain, NOUS1 perlu dihubungkan ke database dan penyimpanan online.</p>';return}
 var selected=new URLSearchParams(location.search).get('id'),current=selected?items.find(function(x){return x.id===selected}):items[0];
 function card(x){return '<div class="story">'+(x.imageData?'<a href="./reader.html?id='+encodeURIComponent(x.id)+'"><img src="'+x.imageData+'" alt=""></a>':'')+'<div class="eyebrow">'+esc(x.category||'BERITA')+'</div><a href="./reader.html?id='+encodeURIComponent(x.id)+'">'+esc(x.title||'Tanpa judul')+'</a><div class="meta">'+esc(x.region||'')+'</div></div>'}
