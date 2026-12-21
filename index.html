@@ -12,4 +12,30 @@ function reports(){let total=data.news.length+data.ads.length+data.video.length+
 function settings(){return head('PREFERENSI','Pengaturan Workspace','Identitas dan pengelolaan data NOUS1 Publisher.')+'<div class="grid cols"><div class="card"><h3>Identitas platform</h3><p><b>Nama:</b> NOUS1 Publisher</p><p><b>Slogan:</b> BERPIKIR TAJAM, MENGUNGKAP KEBENARAN.</p><p><b>Divisi:</b> News · Advertising · Video & Content · Global Distribution</p><p><b>Target awal:</b> Gratis / Rp0</p><div class="note">Hosting statis dapat memakai layanan gratis. Database, autentikasi, penyimpanan file, email, pembayaran dan distribusi otomatis perlu backend/layanan tambahan.</div></div><div class="card"><h3>Cadangan dan privasi</h3><p class="muted">Data saat ini tersimpan di browser perangkat ini dan tidak otomatis tersinkron ke perangkat lain.</p><button class="btn primary" onclick="exportData()">Ekspor data</button> <button class="btn danger" onclick="clearData()">Hapus semua data lokal</button><p class="foot">Jangan masukkan data pribadi sensitif pada versi demonstrasi.</p></div></div>'}
 function exportData(){let u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='NOUS1-Publisher-data.json';a.click();URL.revokeObjectURL(u)}function clearData(){if(confirm('Hapus semua data lokal?')){data=JSON.parse(JSON.stringify(empty));save();render()}}
 function render(){let views={dashboard,news,ads,video,global:globalPage,members,reports,settings};$('#view').innerHTML=views[page]();bind(({news:'news',ads:'ads',video:'video',global:'partners',members:'members'})[page])}render();
+</script>
+<script>
+/* NOUS1 navigation compatibility patch */
+(function () {
+  function activateNavigation() {
+    document.querySelectorAll(".nav[data-p]").forEach(function (button) {
+      button.onclick = null;
+      button.addEventListener("click", function (event) {
+        event.preventDefault();
+        var target = button.getAttribute("data-p");
+        if (typeof window.go === "function") {
+          window.go(target);
+        } else {
+          var view = document.getElementById("view");
+          if (view) view.innerHTML = '<div class="card"><h2>NOUS1 Publisher</h2><p>Navigasi sedang dimuat. Silakan muat ulang halaman.</p></div>';
+        }
+      });
+    });
+    if (typeof go === "function") window.go = go;
+    if (typeof del === "function") window.del = del;
+    if (typeof exportData === "function") window.exportData = exportData;
+    if (typeof clearData === "function") window.clearData = clearData;
+  }
+  activateNavigation();
+  document.addEventListener("DOMContentLoaded", activateNavigation);
+})();
 </script></body></html>
