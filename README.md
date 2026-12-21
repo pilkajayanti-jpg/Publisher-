@@ -2,60 +2,34 @@
 
 **BERPIKIR TAJAM, MENGUNGKAP KEBENARAN.**
 
-NOUS1 Publisher adalah fondasi platform penerbitan digital dengan divisi berita, iklan digital, video/konten, jaringan mitra media, statistik, dan profil redaksi.
+## Status implementasi
+- Halaman admin: login Supabase, pengelolaan berita, unggah foto utama dan foto pendukung, profil media, serta Box Redaksi.
+- Halaman publik: daftar berita terbit, halaman artikel, profil media, Box Redaksi, pedoman media siber, kontak, dan tautan berbagi WhatsApp/Facebook/X.
+- Database dan penyimpanan foto menggunakan Supabase; akses tulis dibatasi untuk akun yang terdaftar di `public.admin_users` melalui RLS.
+- Deployment menggunakan GitHub Pages.
 
-## Status saat ini
+## Tautan
+- Situs pembaca: https://pilkajayanti-jpg.github.io/Publisher-/reader.html
+- Halaman admin: https://pilkajayanti-jpg.github.io/Publisher-/
+- Repository: https://github.com/pilkajayanti-jpg/Publisher-
 
-Repository ini memiliki antarmuka admin (index.html) dan halaman pembaca (reader.html). Namun, versi yang sedang tayang masih **prototipe front-end**:
-- Data berita masih tersimpan di penyimpanan browser (localStorage), bukan database bersama.
-- Berita berstatus “Terbit” belum otomatis tersedia untuk pengunjung dari perangkat lain.
-- Belum ada login administrator yang aktif.
-- Foto masih disimpan di browser, belum diunggah ke penyimpanan media online.
-- Menu iklan, video, mitra, dan statistik masih berupa pencatatan lokal, bukan layanan terintegrasi.
+## Pengaturan Supabase yang harus tetap dijaga
+1. Jalankan `supabase-setup.sql` pada SQL Editor proyek Supabase.
+2. Buat akun admin di Authentication > Users.
+3. Masukkan UUID akun tersebut ke `public.admin_users`.
+4. Gunakan hanya Project URL dan publishable key pada `supabase-config.js`.
+5. Jangan pernah memasukkan password, secret key, atau service_role key ke GitHub.
+6. Nonaktifkan pendaftaran publik jika hanya admin yang boleh memiliki akses.
 
-Jangan gunakan prototipe ini untuk menyimpan data redaksi penting atau data pribadi yang sensitif.
+## Batasan dan tahap lanjutan
+Versi ini adalah fondasi penerbitan berita, belum seluruh sistem media besar yang pernah direncanakan. Modul iklan digital, video, jaringan mitra/publisher, statistik, peran redaksi bertingkat, workflow persetujuan, pencadangan, sitemap artikel dinamis, metadata SEO per artikel, serta integrasi distribusi otomatis masih perlu dibangun dan diuji. Berbagi sosial saat ini menggunakan tautan berbagi, bukan autoposting ke akun sosial.
 
-## Layanan backend yang direncanakan
+Akses global tidak menjamin otomatis memperoleh pembaca global. Jangkauan memerlukan kualitas jurnalistik, verifikasi, konsistensi, distribusi, dan pengembangan berkelanjutan.
 
-Backend awal direncanakan menggunakan Supabase (paket gratis memiliki batas penggunaan dan ketentuan layanan). File supabase-setup.sql menyiapkan tabel berita, daftar izin administrator, profil media, susunan redaksi, bucket foto berita, dan pemeriksaan admin yang menghindari kebijakan RLS rekursif.
-
-SQL tersebut **belum dijalankan** pada proyek Supabase mana pun. Karena itu, database dan autentikasi online belum aktif.
-
-## Langkah satu kali yang memerlukan pemilik akun
-
-1. Buat proyek di https://supabase.com/dashboard dan pilih paket yang sesuai.
-2. Di Authentication, buat akun administrator secara manual. Nonaktifkan pendaftaran publik setelah akun admin dibuat.
-3. Jalankan seluruh isi supabase-setup.sql melalui SQL Editor.
-4. Salin UUID pengguna admin dari Supabase Authentication > Users, lalu jalankan di SQL Editor: INSERT INTO public.admin_users (user_id) VALUES ('UUID-ADMIN');
-5. Ambil Project URL dan publishable key dari pengaturan API proyek. Publishable key boleh digunakan pada aplikasi browser dengan RLS yang benar. **Jangan pernah memasukkan secret/service-role key ke file situs atau GitHub.**
-6. Integrasi aplikasi dengan proyek tersebut harus diselesaikan dan diuji sebelum penerbitan publik digunakan.
-
-Jangan mengirim kata sandi kepada pengembang atau menaruhnya di GitHub. Gunakan akun administrator yang hanya diketahui pemilik media.
-
-## Menjalankan versi statis
-
-Situs: https://pilkajayanti-jpg.github.io/Publisher-/
-
-Halaman admin: index.html
-Halaman pembaca: reader.html
-
-## Tahap pengembangan berikutnya
-
-- Integrasi Supabase Auth dan pembatasan admin.
-- Sinkronisasi berita, profil redaksi, dan tim redaksi ke database.
-- Upload foto unggulan dan foto pendukung ke Storage.
-- Halaman pembaca mengambil berita terbit dari database.
-- Pengujian di Android, browser berbeda, dan perangkat pengunjung.
-- SEO per artikel, sitemap dinamis, pencadangan, audit keamanan, serta pengujian performa.
-
-## Catatan tentang jangkauan
-
-Platform yang dapat diakses secara global tidak otomatis menjadi media dengan pembaca global. Jangkauan membutuhkan kualitas jurnalistik, verifikasi, konsistensi penerbitan, distribusi, kepercayaan pembaca, dan pengembangan teknis berkelanjutan.
-
-
-## Berkas koneksi backend (fondasi integrasi)
-
-- `supabase-config.js`: tempat URL proyek dan publishable key. Nilainya sengaja kosong sampai proyek Supabase pemilik dibuat.
-- `supabase-client.js`: fungsi dasar autentikasi email, pemeriksaan daftar admin, membaca berita terbit, menyimpan berita, dan mengunggah foto.
-- Kedua berkas ini **belum dihubungkan ke antarmuka index.html/reader.html**. Jangan menganggap login atau sinkronisasi sudah aktif sebelum integrasi antarmuka dan pengujian selesai.
-- Jangan pernah memasukkan password admin, secret key, atau service_role key ke repository publik.
+## Pengujian sebelum dipakai untuk berita sungguhan
+- Uji login admin dari perangkat/browser.
+- Buat berita Draft dan pastikan tidak muncul ke publik.
+- Uji Terbit dan pastikan tampil di halaman pembaca.
+- Uji foto utama dan beberapa foto pendukung.
+- Uji edit/hapus berita, profil media, dan Box Redaksi.
+- Uji halaman publik tanpa login.
