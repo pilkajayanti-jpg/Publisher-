@@ -36,15 +36,13 @@ begin
   if auth.uid() is null or not public.is_nous1_admin() then
     raise exception 'Hanya Admin Utama yang boleh mengubah statistik viewer.';
   end if;
-  if p_new_adjustment < 0 then
-    raise exception 'Penyesuaian tidak boleh membuat angka viewer negatif.';
-  end if;
   if p_reason is null or char_length(trim(p_reason)) < 10 then
     raise exception 'Alasan wajib diisi minimal 10 karakter.';
   end if;
   select * into v_news from public.news where id=p_article_id for update;
   if not found then raise exception 'Artikel tidak ditemukan.'; end if;
   v_total := coalesce(v_news.view_count,0)+p_new_adjustment;
+  if v_total < 0 then raise exception 'Total viewer tidak boleh negatif.'; end if;
   insert into public.article_view_audit(article_id,actor_id,old_adjustment,new_adjustment,old_total,new_total,reason)
   values(p_article_id,auth.uid(),coalesce(v_news.view_adjustment,0),p_new_adjustment,
     coalesce(v_news.view_count,0)+coalesce(v_news.view_adjustment,0),v_total,trim(p_reason));
