@@ -51,3 +51,11 @@ Halaman pembaca: reader.html
 ## Catatan tentang jangkauan
 
 Platform yang dapat diakses secara global tidak otomatis menjadi media dengan pembaca global. Jangkauan membutuhkan kualitas jurnalistik, verifikasi, konsistensi penerbitan, distribusi, kepercayaan pembaca, dan pengembangan teknis berkelanjutan.
+
+
+## Berkas koneksi backend (fondasi integrasi)
+
+- `supabase-config.js`: tempat URL proyek dan publishable key. Nilainya sengaja kosong sampai proyek Supabase pemilik dibuat.
+- `supabase-client.js`: fungsi dasar autentikasi email, pemeriksaan daftar admin, membaca berita terbit, menyimpan berita, dan mengunggah foto.
+- Kedua berkas ini **belum dihubungkan ke antarmuka index.html/reader.html**. Jangan menganggap login atau sinkronisasi sudah aktif sebelum integrasi antarmuka dan pengujian selesai.
+- Jangan pernah memasukkan password admin, secret key, atau service_role key ke repository publik.
