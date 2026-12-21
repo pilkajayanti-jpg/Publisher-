@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pilkajayanti-jpg.github.io/Publisher-/sitemap.xml
