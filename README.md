@@ -45,3 +45,16 @@ Akses global tidak menjamin otomatis memperoleh pembaca global. Jangkauan memerl
 - Perubahan ini berada pada cabang `nous1/stabilization-2026-12-25` untuk ditinjau sebelum digabung ke `main`.
 
 **Penting:** kode website saja tidak dapat menjalankan migrasi database. Jika migrasi SQL di atas belum dijalankan, fitur terkait dapat menampilkan error seperti kolom atau tabel tidak ditemukan. Jalankan tiap file SQL satu kali sesuai urutan sebelum menguji semua modul.
+
+
+## NOUS1 Multi Publisher (WordPress)
+- Halaman distribusi: `distribution.html`, dapat dibuka dari tombol **Distribusi Media** di admin.
+- Koneksi mitra: WordPress REST API melalui Application Password khusus integrasi.
+- Jalankan `supabase-multi-publisher.sql` satu kali setelah skema utama.
+- Deploy `supabase/functions/nous1-publisher/index.ts` sebagai Supabase Edge Function bernama `nous1-publisher`.
+- Edge Function memvalidasi sesi admin dan menyimpan kredensial pada tabel privat yang tidak dapat dibaca dari browser.
+- Di setiap situs WordPress mitra, buat Application Password untuk akun editor/administrator khusus integrasi; masukkan alamat HTTPS, username, dan Application Password pada halaman Distribusi Media.
+- Uji koneksi dahulu. Setelah itu pilih artikel berstatus Terbit, centang beberapa media, lalu pilih **Terbit langsung** atau **Simpan sebagai draft**.
+- Riwayat distribusi menyimpan status dan tautan artikel pada media tujuan. Mengirim ulang artikel yang sama akan memperbarui post WordPress yang sebelumnya dibuat oleh NOUS1.
+- Versi pertama hanya mendukung WordPress. Situs non-WordPress membutuhkan API atau plugin integrasi resmi dari pengelolanya.
+- Belum ada pengujian terhadap situs mitra nyata. Jangan gunakan kredensial utama akun WordPress; buat Application Password khusus dan cabut jika tidak lagi digunakan.
