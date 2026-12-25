@@ -13,7 +13,7 @@ create table if not exists public.publisher_partners (
   updated_at timestamptz not null default now()
 );
 alter table public.publisher_partners enable row level security;
-revoke all on public.publisher_partners from anon, authenticated;
+revoke all on public.publisher_partners from public, anon, authenticated;\ngrant all on public.publisher_partners to service_role;
 -- Tidak ada policy untuk browser: seluruh akses melalui Edge Function.
 
 create table if not exists public.publisher_deliveries (
@@ -29,4 +29,4 @@ create table if not exists public.publisher_deliveries (
   unique(article_id, partner_id)
 );
 alter table public.publisher_deliveries enable row level security;
-revoke all on public.publisher_deliveries from anon, authenticated;
+revoke all on public.publisher_deliveries from public, anon, authenticated;\ngrant all on public.publisher_deliveries to service_role;
