@@ -1,6 +1,72 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101d2d"><title>NOUS1 | Berita</title><meta name="description" content="Berita dan informasi NOUS1. Berpikir tajam, mengungkap kebenaran."><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:site_name" content="NOUS1"><meta property="og:type" content="article"><meta property="og:title" content="NOUS1 | Berita"><meta property="og:description" content="Berita dan informasi NOUS1."><meta property="og:url" content=""><meta property="og:image" content=""><style>
 :root{--ink:#172638;--muted:#64748b;--line:#dce3eb;--gold:#d6a94f}*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:var(--ink);font:16px/1.65 system-ui,Arial}.wrap{max-width:1100px;margin:auto;padding:0 18px}.mast{background:var(--site-primary,#101d2d);color:white}.ad-slot{margin:16px 0;padding:10px;background:#fff;border:1px dashed #cbd5e1;border-radius:8px;text-align:center}.ad-slot a{display:block}.ad-slot img{max-width:100%;height:auto;max-height:220px;object-fit:contain}.ad-label{font-size:10px;color:#64748b;letter-spacing:1px;text-transform:uppercase}.brand img{display:block;max-width:min(100%,720px);max-height:120px;object-fit:contain;object-position:left center}.brand{padding:22px 0 12px}.brand strong{font-size:32px;letter-spacing:3px;color:var(--site-accent,#e9c16f)}.tag{font-size:10px;letter-spacing:2px;color:#cbd5e1}.nav{border-top:1px solid #34465b;padding:10px 0;font-size:12px}.nav a{color:inherit;text-decoration:none;margin-right:16px}.hero{padding:28px 0 14px}.eyebrow{font-size:11px;letter-spacing:2px;color:#a87516;font-weight:700}.hero h1{font-size:34px;margin:5px 0}.intro{color:var(--muted)}.grid{display:grid;grid-template-columns:2fr 1fr;gap:24px;padding:12px 0 42px}.article,.sidebox,.info{background:white;border:1px solid var(--line);border-radius:9px;padding:22px}.article h1{font-size:32px;line-height:1.2}.meta,.caption{font-size:12px;color:var(--muted)}.views{font-size:12px;color:var(--muted);margin:8px 0;padding:7px 10px;background:#f1f5f9;border-radius:6px;display:inline-block}.featured{width:100%;max-height:520px;object-fit:cover;border-radius:6px}.bodytext{white-space:pre-wrap;font-size:17px;line-height:1.85}.support{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.support img{width:100%;border-radius:6px}.story{padding:12px 0;border-top:1px solid var(--line)}.story img{width:100%;height:130px;object-fit:cover;border-radius:6px}.story a{color:var(--ink);font-weight:700;text-decoration:none}.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:0 0 36px}.info h2{margin:0 0 8px;font-size:19px}.person{padding:8px 0;border-top:1px solid var(--line)}.share{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.share a,.share button{padding:8px 11px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);text-decoration:none;font:600 12px system-ui}.empty{background:white;border:1px dashed var(--line);padding:28px;border-radius:8px;text-align:center;color:var(--muted)}footer{background:var(--site-primary,#101d2d);color:#cbd5e1;padding:24px 0;font-size:12px}footer a{color:#e9c16f}@media(max-width:700px){.grid,.info-grid{grid-template-columns:1fr}.article{padding:16px}.article h1{font-size:26px}}
+
+/* NOUS1 editorial theme: clean, red-accented national news portal */
+:root{--ink:#17263a;--muted:#687789;--line:#e5e9ef;--gold:#d71920;--site-primary:#fff;--site-accent:#d71920}
+body{background:#f5f6f8;color:#17263a;font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+.wrap{max-width:1200px;padding-left:20px;padding-right:20px}
+.mast{background:#fff;color:#17263a;border-bottom:1px solid #e5e9ef;box-shadow:0 2px 8px #17263a0a}
+.brand{padding:20px 0 15px;display:flex;align-items:center;gap:12px}
+.brand strong{font-size:34px;letter-spacing:-1px;color:#d71920;font-weight:900}
+.brand .tag{color:#667487;font-size:10px;letter-spacing:1.5px}
+.brand img{max-height:76px}
+.nav{background:#c9151e;border:0;margin:0 -20px;padding:12px 20px;white-space:nowrap;overflow-x:auto;scrollbar-width:none;font-size:13px;font-weight:700}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:#fff!important;margin-right:22px}
+.nav a:hover{opacity:.8}
+.hero{padding:24px 0 12px;border-bottom:1px solid #e3e7ed}
+.hero .eyebrow{color:#d71920}
+.hero h1{font-size:30px;letter-spacing:-.5px;margin:3px 0}
+.intro{font-size:14px}
+#searchbar input,#searchbar select{background:#fff;color:#17263a}
+.grid{grid-template-columns:minmax(0,2.1fr) minmax(260px,.9fr);gap:26px;padding-top:18px}
+.grid>section{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
+.grid>section>.story:first-of-type{grid-column:1/-1}
+.story{background:#fff;border:1px solid #e5e9ef;border-radius:8px;padding:12px;min-width:0;box-shadow:0 2px 8px #17263a08}
+.story img{height:170px;object-fit:cover;margin-bottom:8px}
+.grid>section>.story:first-of-type img{height:300px}
+.story .eyebrow{font-size:10px;color:#d71920;letter-spacing:1px}
+.story>a{font-size:17px;line-height:1.35;display:block}
+.grid>section>.story:first-of-type>a{font-size:25px;line-height:1.25}
+.story .meta{margin-top:6px}
+.sidebox{padding:16px;background:#fff;border:1px solid #e5e9ef;border-radius:8px}
+.sidebox h2{font-size:18px;margin:0 0 10px;padding-bottom:9px;border-bottom:3px solid #d71920}
+.sidebox .story{padding:10px 0;border:0;border-bottom:1px solid #e5e9ef;border-radius:0;box-shadow:none}
+.sidebox .story img{height:95px}
+.ad-slot{border:1px dashed #d5dce5;background:#fff}
+.article{border:0;border-radius:8px;box-shadow:0 1px 8px #17263a0b}
+.article h1{font-size:36px;line-height:1.2;letter-spacing:-.7px;color:#14243a}
+.article .eyebrow{color:#d71920}
+.featured{max-height:560px}
+.bodytext{font-size:18px;line-height:1.9;color:#28384c}
+.views{background:#f3f5f7}
+.share a,.share button{border-color:#dce2e9}
+.info{border:1px solid #e5e9ef;box-shadow:0 1px 5px #17263a08}
+.info h2{border-bottom:2px solid #d71920;padding-bottom:8px}
+footer{background:#152338;color:#d5deea}
+footer a{color:#ff7378}
+.empty{background:#fff}
+@media(max-width:760px){
+ .wrap{padding-left:14px;padding-right:14px}
+ .brand{padding:14px 0 12px}
+ .brand strong{font-size:28px}
+ .nav{margin:0 -14px;padding:11px 14px}
+ .nav a{margin-right:18px}
+ .hero{padding:18px 0 10px}
+ .hero h1{font-size:25px}
+ .grid{grid-template-columns:1fr;gap:16px}
+ .grid>section{grid-template-columns:1fr 1fr;gap:10px}
+ .story{padding:9px}
+ .story img{height:112px}
+ .grid>section>.story:first-of-type img{height:210px}
+ .story>a{font-size:14px}
+ .grid>section>.story:first-of-type>a{font-size:20px}
+ .article h1{font-size:27px}
+ .bodytext{font-size:16px;line-height:1.8}
+}
+@media(max-width:420px){.grid>section{grid-template-columns:1fr}.grid>section>.story:first-of-type img{height:200px}}
+
 </style></head><body><header class="mast"><div class="wrap"><div class="brand" id="brandIdentity"><strong>NOUS1</strong><div class="tag">BERPIKIR TAJAM, MENGUNGKAP KEBENARAN.</div></div><nav class="nav"><a href="./reader.html">BERANDA</a><a href="#tentang">TENTANG KAMI</a><a href="#redaksi">BOX REDAKSI</a><a href="#pedoman">PEDOMAN MEDIA SIBER</a><a href="#kontak">KONTAK REDAKSI</a></nav></div></header>
 <main class="wrap"><section class="hero"><div class="eyebrow">RUANG REDAKSI · PUBLIKASI</div><h1>Berita NOUS1</h1><p class="intro">Informasi, laporan, dan cerita dari berbagai wilayah.</p></section><div id="adHomeTop"></div><div id="searchbar" style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><input id="q" type="search" placeholder="Cari berita…" aria-label="Cari berita" style="flex:1;min-width:190px;padding:12px;border:1px solid #dce3eb;border-radius:7px"><select id="categoryFilter" aria-label="Filter kategori" style="padding:12px;border:1px solid #dce3eb;border-radius:7px;background:white"><option value="">Semua kategori</option></select></div><div id="content" class="empty">Memuat berita…</div><section id="infos" class="info-grid"></section></main><footer><div class="wrap">© NOUS1 · Berpikir Tajam, Mengungkap Kebenaran. <a href="./admin.html">Login redaksi</a></div></footer>
 <script src="./supabase-config.js"></script><script type="module">
